@@ -1,0 +1,50 @@
+# 댓글 키워드 자동 답장 설정
+# 복사해서 config.yaml로 저장 후 수정하세요. (config.yaml은 비밀 정보가 없으므로 커밋해도 됩니다.
+#  OAuth 정보는 절대 여기 넣지 말고 환경 변수/GitHub Secrets로만 넣습니다.)
+
+channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"   # YouTube Studio > 설정 > 채널 > 고급 설정에서 확인
+
+dry_run: true          # 처음 1주일은 true로 두고 로그만 확인 → 문제없으면 false
+
+# 몇 시간 전 댓글까지 볼지. 매시 실행이지만 GitHub 예약 실행이 밀리거나 빠질 수 있어 겹치게 봅니다.
+# (중복 답장은 "채널이 이미 답글을 단 스레드" 검사로 막히므로 겹쳐도 안전)
+lookback_hours: 6
+
+limits:
+  max_replies_per_run: 8        # 한 번 실행에 최대 답글 수
+  max_replies_per_day: 60       # 하루 최대 (API 쿼터: 답글 1개 = 50유닛, 기본 하루 10,000유닛)
+  delay_seconds: [25, 70]       # 답글 사이 무작위 대기 (사람처럼 간격 두기)
+  max_comment_age_days: 7       # 이보다 오래된 댓글에는 답하지 않음
+
+# 대상 영상 제한 (비우면 채널 전체). 키워드 CTA를 쓴 영상만 넣으면 더 안전합니다.
+video_ids: []
+
+# 이 단어가 있으면 키워드가 있어도 답하지 않음 (부정·불만·스팸 댓글)
+exclude_patterns:
+  - "필요\\s*없"
+  - "광고"
+  - "사기"
+  - "http"
+  - "카톡"
+  - "텔레"
+
+rules:
+  - name: water-fear-guide
+    keywords: ["가이드", "체크리스트"]
+    # 답글 문구 변주. {name}은 작성자 표시 이름, {link}는 아래 link로 치환됩니다.
+    # 매번 무작위로 고르고, 직전에 쓴 문구는 피합니다.
+    link: "https://example.com/water-fear-guide"
+    replies:
+      - "{name}님, 요청하신 물 공포 체크리스트예요 👉 {link} 아이랑 천천히 해보세요!"
+      - "가이드 보내드려요! {link} 첫 주는 3번 항목부터 시작해 보시길 추천드려요 😊"
+      - "{name}님 댓글 감사해요. 체크리스트는 여기 있어요 → {link}"
+      - "요청 확인했어요! {link} 해보시고 궁금한 점은 댓글로 남겨주세요 🏊"
+      - "{name}님, 물 공포 가이드 링크예요: {link} 아이가 조금씩 익숙해질 거예요."
+
+  - name: trial-class
+    keywords: ["체험", "예약"]
+    link: "https://example.com/trial"
+    replies:
+      - "{name}님, 체험 수업 안내는 고정 댓글에 정리해 두었어요 📌"
+      - "체험 수업 문의 감사해요! 고정 댓글 확인 부탁드려요 😊"
+      - "{name}님, 지점별 체험 일정은 고정 댓글 링크에서 보실 수 있어요."

@@ -1,0 +1,50 @@
+# 사용법: 이 파일을 (비공개 권장) 저장소의 .github/workflows/comment-bot.yml 로 복사하세요.
+# 예약 실행은 기본 브랜치에 있는 워크플로만 동작합니다.
+name: youtube-comment-bot
+
+on:
+  schedule:
+    - cron: "20 * * * *"   # 매시 20분 (UTC 기준이지만 '분'만 쓰므로 한국 시간도 매시 20분)
+  workflow_dispatch:        # Actions 탭에서 수동 실행 버튼
+
+concurrency:
+  group: comment-bot        # 이전 실행이 안 끝났으면 겹쳐 돌지 않게
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: youtube-shorts/comment-bot   # 봇 폴더 위치에 맞게 수정
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: youtube-shorts/comment-bot/requirements.txt
+
+      # 일일 한도 계산용 state.json을 실행 사이에 이어받음 (없어도 중복 답글은 안 생김)
+      - uses: actions/cache/restore@v4
+        with:
+          path: youtube-shorts/comment-bot/state.json
+          key: comment-bot-state-${{ github.run_id }}
+          restore-keys: comment-bot-state-
+
+      - run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python bot.py
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: youtube-shorts/comment-bot/state.json
+          key: comment-bot-state-${{ github.run_id }}

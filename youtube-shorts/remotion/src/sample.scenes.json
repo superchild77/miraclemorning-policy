@@ -1,0 +1,14 @@
+{
+  "title": "샘플: 물 무서워하는 아이",
+  "fps": 30,
+  "brand": { "primary": "#0A6CFF", "accent": "#FFC531", "background": "#F4FAFF", "text": "#0B1B2B" },
+  "voiceover": null,
+  "bgm": null,
+  "scenes": [
+    { "id": "s1", "kind": "hook", "durationSec": 3, "headline": "물 무서워하는 아이에게 이 말 하지 마세요", "highlight": "이 말", "sub": null, "broll": null, "motion": "none" },
+    { "id": "s2", "kind": "text", "durationSec": 5, "headline": "\"괜찮아, 하나도 안 무서워\"", "highlight": "안 무서워", "sub": "아이 감정을 부정하는 말이에요", "broll": null, "motion": "pop" },
+    { "id": "s3", "kind": "list", "durationSec": 9, "headline": "대신 이렇게 말해 주세요", "highlight": null, "items": ["무서울 수 있어", "엄마가 옆에 있을게", "발만 담가볼까?"], "broll": null, "motion": "slideUp" },
+    { "id": "s4", "kind": "text", "durationSec": 6, "headline": "작은 성공이 쌓이면 스스로 들어가요", "highlight": "스스로", "sub": null, "broll": null, "motion": "zoom" },
+    { "id": "s5", "kind": "cta", "durationSec": 4, "headline": "물 공포 체크리스트 필요하면", "highlight": null, "sub": "댓글에 '가이드'", "broll": null, "motion": "pop" }
+  ]
+}
