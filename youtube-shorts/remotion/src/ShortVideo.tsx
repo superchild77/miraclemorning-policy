@@ -57,6 +57,11 @@ const Highlighted: React.FC<{ text: string; word?: string | null; color: string;
 };
 
 const Background: React.FC<{ scene: Scene; brand: Brand }> = ({ scene, brand }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const durationInFrames = Math.max(1, Math.round(scene.durationSec * fps)); // 장면 길이 기준
+  // 사진 장면: 천천히 확대(켄 번즈)해 정지 사진에도 움직임을 줌
+  const kenBurns = `scale(${interpolate(frame, [0, durationInFrames], [1.0, 1.12], { extrapolateRight: "clamp" })})`;
   if (scene.broll) {
     const src = staticFile(scene.broll);
     const isVideo = /\.(mp4|mov|webm)$/i.test(scene.broll);
@@ -65,7 +70,7 @@ const Background: React.FC<{ scene: Scene; brand: Brand }> = ({ scene, brand }) 
         {isVideo ? (
           <OffthreadVideo src={src} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
-          <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", transform: kenBurns }} />
         )}
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55))" }} />
       </AbsoluteFill>
