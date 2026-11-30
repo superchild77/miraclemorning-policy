@@ -34,13 +34,23 @@ const useMotion = (motion: Motion = "pop") => {
   }
 };
 
-const Highlighted: React.FC<{ text: string; word?: string | null; color: string }> = ({ text, word, color }) => {
+// 어두운 배경: 강조 단어를 포인트 컬러 글자로 / 밝은 배경: 형광펜처럼 포인트 컬러 밑칠 (대비 확보)
+const Highlighted: React.FC<{ text: string; word?: string | null; color: string; marker?: boolean }> = ({
+  text,
+  word,
+  color,
+  marker,
+}) => {
   if (!word || !text.includes(word)) return <>{text}</>;
   const [before, ...rest] = text.split(word);
   return (
     <>
       {before}
-      <span style={{ color }}>{word}</span>
+      {marker ? (
+        <span style={{ background: `linear-gradient(transparent 55%, ${color} 55%)`, padding: "0 4px" }}>{word}</span>
+      ) : (
+        <span style={{ color }}>{word}</span>
+      )}
       {rest.join(word)}
     </>
   );
@@ -82,7 +92,7 @@ const SceneView: React.FC<{ scene: Scene; brand: Brand }> = ({ scene, brand }) =
         }}
       >
         <div style={{ fontSize: scene.kind === "hook" ? 96 : 80, fontWeight: 800, lineHeight: 1.25, color: fg, wordBreak: "keep-all" }}>
-          <Highlighted text={scene.headline} word={scene.highlight} color={brand.accent} />
+          <Highlighted text={scene.headline} word={scene.highlight} color={brand.accent} marker={!dark} />
         </div>
 
         {scene.kind === "list" && scene.items && (
