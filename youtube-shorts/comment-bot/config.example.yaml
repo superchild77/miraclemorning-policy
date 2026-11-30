@@ -29,7 +29,29 @@ exclude_patterns:
   - "텔레"
 
 rules:
+  # 미라클모닝 시리즈 (channel/channel.md CTA)
+  - name: mm-routine
+    keywords: ["루틴"]
+    link: "https://example.com/miracle-morning-day-N"   # 그날 블로그 글 링크로 교체 (또는 링크 없이 고정 댓글 안내)
+    replies:
+      - "{name}님, 오늘 루틴 체크리스트는 고정 댓글에 있어요 📌 내일 아침 5분만 써 보세요!"
+      - "루틴 요청 확인했어요 ☀️ 고정 댓글 링크에서 3단계 체크리스트 보실 수 있어요."
+      - "{name}님 댓글 고마워요! 체크리스트는 고정 댓글에 정리해 두었어요."
+      - "내일 아침 첫 줄, 응원할게요 ✍️ 체크리스트는 고정 댓글 확인해 주세요!"
+      - "{name}님, 오늘 루틴은 고정 댓글에 있어요. 편하게 시작해 보세요 😊"
+
+  # 희망뉴스 시리즈
+  - name: hope-cheer
+    keywords: ["응원"]
+    replies:
+      - "{name}님 따뜻한 응원 감사해요 🙏 전체 이야기는 고정 댓글에 있어요."
+      - "응원 고맙습니다! 이야기 전문은 고정 댓글 링크에서 보실 수 있어요 ☀️"
+      - "{name}님 덕분에 아침이 따뜻해지네요. 전체 이야기는 고정 댓글에 있어요."
+
+  # ── 아래 2개는 수영 채널(brand.md)용 예시. 미라클모닝 채널에서는 꺼 둠 ──
+  # ("체크리스트" 같은 키워드가 미라클모닝 댓글에 잘못 반응하지 않도록)
   - name: water-fear-guide
+    enabled: false
     keywords: ["가이드", "체크리스트"]
     # 답글 문구 변주. {name}은 작성자 표시 이름, {link}는 아래 link로 치환됩니다.
     # 매번 무작위로 고르고, 직전에 쓴 문구는 피합니다.
@@ -42,6 +64,7 @@ rules:
       - "{name}님, 물 공포 가이드 링크예요: {link} 아이가 조금씩 익숙해질 거예요."
 
   - name: trial-class
+    enabled: false
     keywords: ["체험", "예약"]
     link: "https://example.com/trial"
     replies:

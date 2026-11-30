@@ -11,7 +11,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import type { Brand, EpisodeProps, Motion, Scene } from "./types";
+import type { Badge as BadgeProps, Brand, EpisodeProps, Motion, Scene } from "./types";
 
 // 쇼츠 UI(하단 제목·우측 버튼)에 가리는 영역은 비워 둡니다.
 const SAFE = { top: 160, bottom: 260, left: 70, right: 150 };
@@ -120,7 +120,26 @@ const SceneView: React.FC<{ scene: Scene; brand: Brand }> = ({ scene, brand }) =
   );
 };
 
-export const ShortVideo: React.FC<EpisodeProps> = ({ scenes, brand, fps, voiceover, bgm }) => (
+const Badge: React.FC<BadgeProps> = ({ text, background, color }) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 90,
+      left: SAFE.left,
+      background,
+      color: color ?? "#22211D",
+      fontFamily: FONT,
+      fontSize: 40,
+      fontWeight: 800,
+      padding: "12px 26px",
+      borderRadius: 14,
+    }}
+  >
+    {text}
+  </div>
+);
+
+export const ShortVideo: React.FC<EpisodeProps> = ({ scenes, brand, fps, voiceover, bgm, badge }) => (
   <AbsoluteFill>
     <Series>
       {scenes.map((scene) => (
@@ -129,6 +148,7 @@ export const ShortVideo: React.FC<EpisodeProps> = ({ scenes, brand, fps, voiceov
         </Series.Sequence>
       ))}
     </Series>
+    {badge && <Badge {...badge} />}
     {voiceover && <Audio src={staticFile(voiceover)} />}
     {bgm && <Audio src={staticFile(bgm)} volume={0.12} />}
   </AbsoluteFill>

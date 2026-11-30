@@ -80,6 +80,8 @@ def match_rule(text: str, cfg: dict) -> dict | None:
             return None
     norm = normalize(text)
     for rule in cfg["rules"]:
+        if not rule.get("enabled", True):
+            continue
         if any(normalize(k) in norm for k in rule["keywords"]):
             return rule
     return None

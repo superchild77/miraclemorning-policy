@@ -22,8 +22,15 @@ export type Brand = {
   text: string;
 };
 
+export type Badge = {
+  text: string; // 예: "미라클모닝 · Day 13"
+  background: string; // 예: "#FFD43B"
+  color?: string;
+};
+
 export type EpisodeProps = {
   title: string;
+  badge?: Badge | null; // 화면 왼쪽 위 시리즈 표시 (전 장면 고정)
   fps: number;
   brand: Brand;
   voiceover?: string | null; // public/ 아래 mp3/wav

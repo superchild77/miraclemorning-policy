@@ -1,0 +1,104 @@
+{
+  "title": "미라클모닝 Day 13 — 모닝페이지 첫 줄",
+  "fps": 30,
+  "badge": {
+    "text": "미라클모닝 · Day 13",
+    "background": "#FFD43B",
+    "color": "#22211D"
+  },
+  "brand": {
+    "primary": "#2B2A26",
+    "accent": "#FFD43B",
+    "background": "#FFF9E8",
+    "text": "#22211D"
+  },
+  "voiceover": null,
+  "bgm": null,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "durationSec": 3,
+      "headline": "\"아무것도 쓰기 싫다\"",
+      "highlight": "쓰기 싫다",
+      "sub": "이것도 모닝페이지 첫 줄이에요",
+      "broll": null,
+      "motion": "none"
+    },
+    {
+      "id": "s2",
+      "kind": "text",
+      "durationSec": 6,
+      "headline": "빈 노트 앞에서 펜만 만지다 덮죠",
+      "highlight": "펜만",
+      "sub": "멋진 문장을 써야 할 것 같아서",
+      "broll": null,
+      "motion": "pop"
+    },
+    {
+      "id": "s3",
+      "kind": "text",
+      "durationSec": 5,
+      "headline": "모닝페이지는 작품이 아니라 비우기",
+      "highlight": "비우기",
+      "sub": "머릿속을 종이에 쏟아내는 시간",
+      "broll": null,
+      "motion": "slideUp"
+    },
+    {
+      "id": "s4",
+      "kind": "text",
+      "durationSec": 6,
+      "headline": "① 지금 기분 그대로",
+      "highlight": "기분 그대로",
+      "sub": "\"좀 피곤하다\" \"머리가 멍하다\"",
+      "broll": null,
+      "motion": "pop"
+    },
+    {
+      "id": "s5",
+      "kind": "text",
+      "durationSec": 6,
+      "headline": "② 세 페이지 대신 딱 5분",
+      "highlight": "딱 5분",
+      "sub": "시작은 반 페이지면 충분해요",
+      "broll": null,
+      "motion": "pop"
+    },
+    {
+      "id": "s6",
+      "kind": "text",
+      "durationSec": 7,
+      "headline": "③ 다시 읽지 않기",
+      "highlight": "다시 읽지 않기",
+      "sub": "오늘 할 일 하나에만 동그라미",
+      "broll": null,
+      "motion": "zoom"
+    },
+    {
+      "id": "s7",
+      "kind": "list",
+      "durationSec": 7,
+      "headline": "내일 12월 첫 아침, 5분만",
+      "highlight": "5분만",
+      "items": [
+        "기분 그대로 첫 줄",
+        "딱 5분, 반 페이지",
+        "할 일 하나에 동그라미"
+      ],
+      "sub": null,
+      "broll": null,
+      "motion": "slideUp"
+    },
+    {
+      "id": "s8",
+      "kind": "cta",
+      "durationSec": 5,
+      "headline": "댓글에 '루틴'",
+      "highlight": "루틴",
+      "sub": "3단계 체크리스트를 보내드려요",
+      "broll": null,
+      "motion": "pop"
+    }
+  ]
+}
